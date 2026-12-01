@@ -560,11 +560,11 @@ function render(model) {
 }
 
 function selectTab(view) {
-  const dashboard = view === 'dashboard';
-  $('dashboardPanel').classList.toggle('hidden', !dashboard);
-  $('reportPanel').classList.toggle('hidden', dashboard);
-  $('dashboardTab').setAttribute('aria-selected', String(dashboard));
-  $('reportTab').setAttribute('aria-selected', String(!dashboard));
+  ['dashboard','report','guide'].forEach(name => {
+    const selected = name === view;
+    $(`${name}Panel`).classList.toggle('hidden', !selected);
+    $(`${name}Tab`).setAttribute('aria-selected', String(selected));
+  });
 }
 
 function xmlCell(value) { return `<Cell><Data ss:Type="${typeof value === 'number' ? 'Number' : 'String'}">${escapeXml(value ?? '')}</Data></Cell>`; }
@@ -708,3 +708,4 @@ $('kpis').addEventListener('click', dashboardClick);
 $('dashboardContent').addEventListener('click', dashboardClick);
 $('dashboardTab').addEventListener('click', () => selectTab('dashboard'));
 $('reportTab').addEventListener('click', () => selectTab('report'));
+$('guideTab').addEventListener('click', () => selectTab('guide'));
