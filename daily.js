@@ -530,7 +530,7 @@ function updatePreview() {
   const ctr = safeDivide(total.clicks, total.impressions);
   const cpc = safeDivide(total.spend, total.clicks);
   const cards = [
-    ['Total spend', currency(total.spend), 'spend'],
+    ['Total Spend (INR)', total.spend.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}), 'spend'],
     ['Impressions', total.impressions.toLocaleString('en-IN'), 'impressions'],
     ['Clicks', total.clicks.toLocaleString('en-IN'), 'clicks'],
     ['CTR', ctr === null ? '-' : `${(ctr * 100).toFixed(2)}%`, 'ctr'],
